@@ -1,6 +1,6 @@
 UC Affiliate v2 allows sites that use Ubercart to provide affiliate functionality. 
 
-"Affiliate functionality" means that the site will pay commissions to "affiliate" users with the proper role when a visitor purchases something on the site through a special link the affiliate has provided. These links, by default, will look like: `https://example.com/affiliate/[NID]/product/my-product`.
+"Affiliate functionality" means that the site will pay commissions to "affiliate" users with the proper role when a visitor purchases something on the site through a special link the affiliate has provided. These links, by default, will look like: `https://example.com/affiliate/[UID]/product/my-product`.
 
 ## Basic steps to create affiliates
 
@@ -38,6 +38,36 @@ By default, when cookie tracking is not enabled, UC Affiliate v2 tracks activity
 
 A more persistent way of tracking purchases is to enable cookie tracking. This sets a special, long-lasting cookie in the browser itself, meaning that if someone else uses that browser, any subsequent purchases will generate commissions for the affiliate who first referred the visitor to the site.
 
-## Generating affiliate links
-By default, 
+## Affiliate store path
+UC Affiliate v2 provides the default path `affiliate/[UID]`, where UID is the user ID of the affiliate user. Visiting this path (as in `https://example.com/affiliate/[UID]`) will start a new session (or set a cookie) if one didn't exist for the browser, and will link that session to the affiliate with user ID `UID`. You can add anything to that path, for example `https://example.com/affiliate/[UID]/node/2` will create the session, and then redirect the visitor to the content with node ID 2.
 
+This path will work "out of the box" - no need for any special setting.
+
+Every time a new visitor (one who doesn't already have a session or a cookie in their browser) visit the store by using the affiliate path, that visitor will generate a "unique click" for the affiliate. Those can be checked in the affiliate dashboard in the "Affiliate Center" page at `user/[UID]/affiliate`.
+
+Notice that if a session (or a cookie) already existed in the visitor's browser (because of a previous visit), a new session will NOT be created, even if the visitor uses the path for a different affiliate. If using cookies, that will mean that that particular browser will remain "linked" to the affiliate for a full year, and all future purchases on that site will apply a commission to that affiliate - unless the visitor deletes the cookies for the site in their browser .
+
+Also notice that, if a visitor tries to use a path for an inexistent affiliate UID, they will get the error: `You are attempting to access an affiliate store that does not exist. Please check the address and try again.`
+
+There are additional settings for the path at `admin/store/settings/affiliate/settings`. For example, you may choose to use a query string instead of a full path, as in `https://example.com/node/1?a=[UID]`.
+
+## Generating affiliate links
+
+UC Affiliate v2 can also generate personalized links for affiliate users. You (or the site affiliates) can get those by going to `user/[UID]/affiliate/links`. That page can generate HTML code that can be copied and pasted into other sites, and can also download a CSV table with those links. The links generated this way will point to specific products in your Ubercart store. 
+
+The format of these links can be customized by going to `admin/store/settings/affiliate/banners` and changing the HTML template there. 
+
+## Affiliate store dashboard
+
+Affiliates have access to a dashboard that lists lots of information, at `user/6/affiliate/`.
+
+- Commissions (notice that for privacy, the user ID or username of the customers are not accessible to the affiliates)
+- Unique click counts
+- List of orders linked to the affiliate. That listing includes orders that may not have yet generated commissions (for example, if commissions are only applied when the order status changes to "Completed").
+- "Downline" affiliates
+
+## Paying commissions
+
+The site administrator has access to reports for all affiliates at `admin/store/settings/affiliate/reports`. There, if you click on the amount, you can change the "amount paid" after you transfer the commissions to the affiliates.
+
+At this point, these paid commissions can only be updated manually, one affiliate at a time. It is possible, however, to create a Bulk Operation that will do this automatically in a View.
