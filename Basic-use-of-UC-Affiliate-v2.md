@@ -29,7 +29,7 @@ The settings at `admin/store/settings/affiliate/settings` are very important for
 
 You may choose two statuses, for example "Payment received" and "Completed. But once the commission has been applied when the order has changed to "Payment received", it will NOT be reapplied if the status changes to "Completed."
 
-Also notice that if a order status changes to one that doesn't receive commission, any commissions applied for that order will be removed. 
+Also notice that if an order status changes to one that doesn't receive commission, any commissions previously applied for that order will be removed. 
 
 ## About cookie tracking
 In the Settings page for Affiliate `admin/store/settings/affiliate/settings` you will see the option for "cookie tracking".
