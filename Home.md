@@ -1,1 +1,1 @@
-Welcome to the uc_affiliate2 wiki!
+Welcome to the UC Affiliate v2 wiki!
