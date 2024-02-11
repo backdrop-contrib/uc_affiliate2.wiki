@@ -34,9 +34,9 @@ Also notice that if an order status changes to one that doesn't receive commissi
 ## About cookie tracking
 In the Settings page for Affiliate `admin/store/settings/affiliate/settings` you will see the option for "cookie tracking".
 
-By default, when cookie tracking is not enabled, UC Affiliate v2 tracks activity by setting a SESSION cookie, and keep information about the affiliate referrer in the session table of Backdrop. This allows for tracking subsequent purchases, even if the visitor doesn't reuse the affiliate link. But the SESSION is only stored for 24 hours.
+By default, when cookie tracking is not enabled, UC Affiliate v2 tracks activity by setting a SESSION cookie, and keeps information about the affiliate referrer by saving it the `session` table of Backdrop. This allows for tracking future purchases, even if the visitor doesn't reuse the affiliate link. But the SESSION is only stored for 24 hours.
 
-A more persistent way of tracking purchases is to use cookie tracking. This sets a special, long-lasting cookie in the browser itself, meaning that if someone else uses that browser, any subsequent purchases will generate commissions for the affiliate who first referred the visitor to the site.
+A more persistent way of tracking purchases is to enable cookie tracking. This sets a special, long-lasting cookie in the browser itself, meaning that if someone else uses that browser, any subsequent purchases will generate commissions for the affiliate who first referred the visitor to the site.
 
 ## Generating affiliate links
 By default, 
