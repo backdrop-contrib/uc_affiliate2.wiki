@@ -1,0 +1,43 @@
+UC Affiliate v2 allows sites that use Ubercart to provide affiliate functionality. 
+
+"Affiliate functionality" means that the site will pay commissions to "affiliate" users with the proper role when a visitor purchases something on the site through a special link the affiliate has provided. These links, by default, will look like: `https://example.com/affiliate/[NID]/product/my-product`.
+
+## Basic steps to create affiliates
+
+1. Create a role, for example, `Affiliate`
+2. Visit the site's permission page at `admin/config/people/permissions` and give that role "Act as an affiliate" permission
+3. Give that role to any user in the site
+
+## Setting the commission structure
+By default, affiliates who are on the "top" of the affiliate line (see explanation below) will receive a 5% commission. 
+
+Commissions structures can be change for the whole site, for specific products (applied to a role or to a specific user), or for specific roles. Most of these settings can be changed at `admin/store/settings/affiliate/commissions`. 
+
+That page presents textboxes with percentages separated by commas. The first percentage is the one applied to affiliates who are at level 1 of the affiliate hierarchy. The second will be applied to the second level, etc. For example, if user D is visiting an affiliate link provided for user C, who is below user B in the hierarchy, and B is below user A, then user C will receive 5%, user B 3%, and user A 2%.
+
+## Setting the commission structure for a specific product
+1. Create a product
+2. Visit `node/[NID]/edit/commissions` for that product
+3. Set the structure for this product for:
+  - All affiliates
+  - User role
+  - User 
+4. It's possible to set several conditions in this page. The top one to match will be used. You may want to put the more general "All affiliates" at the bottom.
+
+## Setting up the affiliate functionality 
+The settings at `admin/store/settings/affiliate/settings` are very important for the correct functioning of the affiliate processing. Especially important is the "Order status" setting. Notice that if this is set for "Completed" orders, commissions will not be applied until the order status changes to "Completed".
+
+You may choose two statuses, for example "Payment received" and "Completed. But once the commission has been applied when the order has changed to "Payment received", it will NOT be reapplied if the status changes to "Completed."
+
+Also notice that if a order status changes to one that doesn't receive commission, any commissions applied for that order will be removed. 
+
+## About cookie tracking
+In the Settings page for Affiliate `admin/store/settings/affiliate/settings` you will see the option for "cookie tracking".
+
+By default, when cookie tracking is not enabled, UC Affiliate v2 tracks activity by setting a SESSION cookie, and keep information about the affiliate referrer in the session table of Backdrop. This allows for tracking subsequent purchases, even if the visitor doesn't reuse the affiliate link. But the SESSION is only stored for 24 hours.
+
+A more persistent way of tracking purchases is to use cookie tracking. This sets a special, long-lasting cookie in the browser itself, meaning that if someone else uses that browser, any subsequent purchases will generate commissions for the affiliate who first referred the visitor to the site.
+
+## Generating affiliate links
+By default, 
+
